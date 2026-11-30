@@ -1,4 +1,7 @@
+import cv from './cv/en'
+
 export default {
+  cv,
   navbar: {
     home: 'Home',
     about: 'About Me',

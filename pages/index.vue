@@ -1,34 +1,57 @@
 <template>
   <v-app dark class="cv-app">
     <div class="cv-page">
-      <nav class="nav" aria-label="Page sections">
+      <nav class="nav" :aria-label="$t('cv.aria.sections')">
         <div class="wrap nav-inner">
-          <a class="mark" href="#top" aria-label="Benjamin Tan, home"><i>BT</i>Benjamin Tan</a>
+          <a class="mark" href="#top" :aria-label="$t('cv.aria.home')"><i>BT</i>Benjamin Tan</a>
           <ul>
             <li v-for="item in navItems" :key="item.id">
               <a :href="'#' + item.id">{{ item.label }}</a>
             </li>
           </ul>
-          <span class="lang-mark" aria-label="Page language">EN</span>
+          <div class="lang-switch" ref="langSwitch" @keydown.esc="closeLang">
+            <button
+              type="button"
+              class="lang-mark lang-toggle"
+              aria-haspopup="listbox"
+              :aria-expanded="langOpen ? 'true' : 'false'"
+              :aria-label="$t('cv.aria.language')"
+              @click="langOpen = !langOpen"
+            >
+              {{ currentLocaleLabel }}<span class="lang-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul v-show="langOpen" class="lang-menu" role="listbox" :aria-label="$t('cv.aria.language')">
+              <li v-for="item in localeLinks" :key="item.code" role="none">
+                <nuxt-link
+                  role="option"
+                  :aria-selected="item.code === $i18n.locale ? 'true' : 'false'"
+                  :class="{ active: item.code === $i18n.locale }"
+                  :to="switchLocalePath(item.code)"
+                  :hreflang="item.code"
+                  :lang="item.code"
+                  @click.native="closeLang"
+                >
+                  <b>{{ item.label }}</b>{{ item.name }}
+                </nuxt-link>
+              </li>
+            </ul>
+          </div>
         </div>
       </nav>
 
       <header id="top" class="hero">
         <div class="hero-lattice" aria-hidden="true"></div>
         <div class="wrap hero-content">
-          <div class="eyebrow">CIO Advisory · Capgemini Invent · Business Technology</div>
-          <h1>Secure transformation, from cloud to <span>quantum-safe.</span></h1>
+          <div class="eyebrow">{{ $t('cv.hero.eyebrow') }}</div>
+          <h1>{{ $t('cv.hero.titleStart') }}<span>{{ $t('cv.hero.titleAccent') }}</span></h1>
           <div class="who">
             <strong>Benjamin Tan</strong>
-            <span>Consultant, CIO Advisory</span>
+            <span>{{ $t('cv.hero.role') }}</span>
             <span class="mono">Paris · FR</span>
           </div>
-          <p class="lead">
-            I help CIOs and technology leaders shape cybersecurity and cloud strategies, then turn
-            them into roadmaps their teams can deliver.
-          </p>
+          <p class="lead">{{ $t('cv.hero.lead') }}</p>
           <div class="cta">
-            <a class="btn btn-primary" href="#missions">Explore missions <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-primary" href="#missions">{{ $t('cv.hero.explore') }} <span aria-hidden="true">↓</span></a>
             <a class="btn" href="mailto:bentanpro@gmail.com">bentanpro@gmail.com</a>
             <a class="btn" href="https://www.linkedin.com/in/bentanpro/" target="_blank" rel="noopener noreferrer">
               LinkedIn ↗
@@ -49,26 +72,13 @@
 
             <div class="about">
               <div class="sec-head">
-                <div class="eyebrow">Profile</div>
-                <h2>Engineer by training. Consultant by craft.</h2>
+                <div class="eyebrow">{{ $t('cv.profile.eyebrow') }}</div>
+                <h2>{{ $t('cv.profile.title') }}</h2>
               </div>
               <div class="about-copy">
-                <p>
-                  With a background in <strong>cybersecurity engineering</strong> and software
-                  development, I joined Capgemini Invent’s Business Technology team in 2023. I work
-                  with IT leadership from the strategic definition of master plans through to the
-                  implementation of target operating models.
-                </p>
-                <p>
-                  My missions span <strong>cybersecurity strategy, risk and awareness</strong>,
-                  <strong>cloud and IT transformation</strong>, governance and change management,
-                  across banking, luxury, energy, infrastructure, defence and the public sector.
-                </p>
-                <p>
-                  I am also exploring how <strong>AI reshapes cyber defence</strong>, from anomaly
-                  detection to deceptive security, and build AI agents and data tools where they
-                  help teams work better.
-                </p>
+                <p v-html="$t('cv.profile.p1')"></p>
+                <p v-html="$t('cv.profile.p2')"></p>
+                <p v-html="$t('cv.profile.p3')"></p>
               </div>
             </div>
           </div>
@@ -77,13 +87,9 @@
         <section id="focus" class="focus-section">
           <div class="wrap">
             <div class="sec-head">
-              <div class="eyebrow">Current focus · Post-Quantum Cryptography</div>
-              <h2>Getting organisations quantum-safe before Q-day.</h2>
-              <p class="lead">
-                I am the France point of contact for Capgemini Invent’s Post-Quantum Cryptography
-                initiatives: awareness, capability building and client roadmaps. With my team, I
-                developed the L2 PQC strategy offering, built in five stages.
-              </p>
+              <div class="eyebrow">{{ $t('cv.focus.eyebrow') }}</div>
+              <h2>{{ $t('cv.focus.title') }}</h2>
+              <p class="lead">{{ $t('cv.focus.lead') }}</p>
             </div>
             <div class="pqc-grid">
               <article v-for="step in pqcSteps" :key="step.number" class="step">
@@ -96,7 +102,7 @@
               <span><b>FIPS 203</b> · ML-KEM</span>
               <span><b>FIPS 204</b> · ML-DSA</span>
               <span><b>FIPS 205</b> · SLH-DSA</span>
-              <span>Crypto-agility by design</span>
+              <span>{{ $t('cv.focus.agility') }}</span>
             </div>
           </div>
         </section>
@@ -104,22 +110,19 @@
         <section id="missions">
           <div class="wrap">
             <div class="sec-head">
-              <div class="eyebrow">Missions · 2023 → today</div>
-              <h2>Nine missions, ten clients, six sectors.</h2>
-              <p class="lead">
-                Filter by skill, select a timeline segment or open a mission for the detail. Clients
-                are described by sector.
-              </p>
+              <div class="eyebrow">{{ $t('cv.missionsSection.eyebrow') }}</div>
+              <h2>{{ $t('cv.missionsSection.title') }}</h2>
+              <p class="lead">{{ $t('cv.missionsSection.lead') }}</p>
             </div>
 
-            <div class="filters" role="group" aria-label="Filter missions by skill">
+            <div class="filters" role="group" :aria-label="$t('cv.aria.filter')">
               <button
                 type="button"
                 class="chip"
                 :aria-pressed="activeFilter === 'all'"
                 @click="setFilter('all')"
               >
-                All <span class="chip-count">{{ missions.length }}</span>
+                {{ $t('cv.missionsSection.all') }} <span class="chip-count">{{ missions.length }}</span>
               </button>
               <button
                 v-for="tag in tags"
@@ -130,17 +133,17 @@
                 @click="setFilter(tag.id)"
               >
                 <i class="dot" :style="{ backgroundColor: groupColor(tag.group) }"></i>
-                {{ tag.label }}
+                {{ tagLabel(tag.id) }}
                 <span class="chip-count">{{ tagCount(tag.id) }}</span>
               </button>
             </div>
-            <div class="legend" aria-label="Mission categories">
+            <div class="legend" :aria-label="$t('cv.aria.categories')">
               <span v-for="group in groups" :key="group.id">
-                <i class="dot" :style="{ backgroundColor: group.color }"></i>{{ group.label }}
+                <i class="dot" :style="{ backgroundColor: group.color }"></i>{{ $t('cv.groups.' + group.id) }}
               </span>
             </div>
 
-            <div class="gantt-box" aria-label="Mission timeline, 2023 to 2026">
+            <div class="gantt-box" :aria-label="$t('cv.aria.timeline')">
               <div class="gantt">
                 <div></div>
                 <div class="g-axis">
@@ -152,7 +155,7 @@
                     class="g-label"
                     :class="{ dimmed: !matchesMission(mission) }"
                   >
-                    {{ mission.client }}
+                    {{ mt(mission, 'client') }}
                   </div>
                   <div :key="mission.id + '-track'" class="g-track">
                     <button
@@ -162,7 +165,7 @@
                       class="g-bar"
                       :class="{ dimmed: !matchesMission(mission) }"
                       :style="segmentStyle(segment, mission)"
-                      :aria-label="mission.client + ', ' + segmentLabel(segment)"
+                      :aria-label="mt(mission, 'client') + ', ' + segmentLabel(segment)"
                       @click="showMission(mission.id)"
                     ></button>
                     <span class="g-now" :style="{ left: nowPosition + '%' }"></span>
@@ -192,35 +195,35 @@
                     </span>
                   </span>
                   <span class="mission-main">
-                    <span class="mission-title">{{ mission.client }}</span>
-                    <span class="mission-role">{{ mission.role }}</span>
+                    <span class="mission-title">{{ mt(mission, 'client') }}</span>
+                    <span class="mission-role">{{ mt(mission, 'role') }}</span>
                     <span class="tags">
                       <span v-for="tagId in mission.tags" :key="tagId" class="tag">
                         <i class="dot" :style="{ backgroundColor: groupColor(tagById(tagId).group) }"></i>
-                        {{ tagById(tagId).label }}
+                        {{ tagLabel(tagId) }}
                       </span>
                     </span>
                   </span>
                   <span class="mission-metric">
-                    <b>{{ mission.metric.value }}</b>
-                    <span>{{ mission.metric.label }}</span>
+                    <b>{{ mt(mission, 'metricValue') }}</b>
+                    <span>{{ mt(mission, 'metricLabel') }}</span>
                     <i class="mission-plus" aria-hidden="true">+</i>
                   </span>
                 </button>
                 <div :id="'mb-' + mission.id" class="mission-body">
                   <div>
                     <ul>
-                      <li v-for="detail in mission.details" :key="detail">{{ detail }}</li>
-                      <li v-if="mission.note" class="mission-note">↻ {{ mission.note }}</li>
+                      <li v-for="detail in mt(mission, 'details')" :key="detail">{{ detail }}</li>
+                      <li v-if="mission.hasNote" class="mission-note">↻ {{ mt(mission, 'note') }}</li>
                     </ul>
                   </div>
                 </div>
               </article>
             </div>
-            <div v-else class="empty">No mission matches this skill.</div>
+            <div v-else class="empty">{{ $t('cv.missionsSection.empty') }}</div>
 
             <div class="earlier">
-              <div class="eyebrow">Before Capgemini Invent</div>
+              <div class="eyebrow">{{ $t('cv.missionsSection.earlier') }}</div>
               <div class="earlier-grid">
                 <article v-for="job in earlierExperience" :key="job.company" class="card">
                   <div class="date-label">{{ job.dates }} · {{ job.location }}</div>
@@ -238,9 +241,9 @@
         <section id="skills">
           <div class="wrap">
             <div class="sec-head">
-              <div class="eyebrow">Skills</div>
-              <h2>What I bring to a programme.</h2>
-              <p class="lead">Select a domain to see the missions where I applied it.</p>
+              <div class="eyebrow">{{ $t('cv.skills.eyebrow') }}</div>
+              <h2>{{ $t('cv.skills.title') }}</h2>
+              <p class="lead">{{ $t('cv.skills.lead') }}</p>
             </div>
             <div class="skills">
               <div v-for="column in skillColumns" :key="column.title" class="skill-column">
@@ -256,7 +259,7 @@
                       @click="toggleSkill(skill.tag)"
                     >
                       <i class="dot" :style="{ backgroundColor: groupColor(tagById(skill.tag).group) }"></i>
-                      {{ tagById(skill.tag).label }}
+                      {{ tagLabel(skill.tag) }}
                     </button>
                     <span v-else :key="skill.label" class="plain-skill">{{ skill.label }}</span>
                   </template>
@@ -269,8 +272,8 @@
         <section id="education">
           <div class="wrap">
             <div class="sec-head">
-              <div class="eyebrow">Education</div>
-              <h2>Engineering, management and a few prizes.</h2>
+              <div class="eyebrow">{{ $t('cv.education.eyebrow') }}</div>
+              <h2>{{ $t('cv.education.title') }}</h2>
             </div>
             <div class="education-grid">
               <ul class="education-list">
@@ -284,7 +287,7 @@
               </ul>
               <div class="education-side">
                 <div>
-                  <h3>Languages</h3>
+                  <h3>{{ $t('cv.education.languagesTitle') }}</h3>
                   <div class="language-list">
                     <div v-for="language in languages" :key="language.name" class="language">
                       <div>{{ language.name }}<span>{{ language.level }}</span></div>
@@ -293,7 +296,7 @@
                   </div>
                 </div>
                 <div>
-                  <h3>Awards &amp; certifications</h3>
+                  <h3>{{ $t('cv.education.awardsTitle') }}</h3>
                   <ul class="awards">
                     <li v-for="award in awards" :key="award">{{ award }}</li>
                   </ul>
@@ -305,12 +308,12 @@
 
         <section id="contact" class="contact-section">
           <div class="wrap">
-            <div class="eyebrow">Contact</div>
-            <h2>Let’s talk about your next transformation.</h2>
+            <div class="eyebrow">{{ $t('cv.contact.eyebrow') }}</div>
+            <h2>{{ $t('cv.contact.title') }}</h2>
             <div class="contact-row">
               <span class="email">
                 <a href="mailto:bentanpro@gmail.com">bentanpro@gmail.com</a>
-                <button type="button" @click="copyEmail">{{ emailStatus || 'Copy email' }}</button>
+                <button type="button" @click="copyEmail">{{ emailStatus || $t('cv.contact.copy') }}</button>
               </span>
               <a class="btn" href="https://www.linkedin.com/in/bentanpro/" target="_blank" rel="noopener noreferrer">
                 LinkedIn ↗
@@ -323,7 +326,7 @@
       <footer>
         <div class="wrap footer-inner">
           <span>© {{ currentYear }} Benjamin Tan · Paris</span>
-          <span>Client names are withheld; missions are described by sector.</span>
+          <span>{{ $t('cv.footer.note') }}</span>
         </div>
       </footer>
     </div>
@@ -331,7 +334,7 @@
       v-if="scrolled"
       type="button"
       class="scroll-top"
-      aria-label="Scroll to top"
+      :aria-label="$t('cv.aria.scrollTop')"
       @click="scrollToTop"
     >
       <span aria-hidden="true">↑</span>
@@ -341,20 +344,20 @@
 
 <script>
 const groups = [
-  { id: 'cyber', label: 'Cybersecurity', color: '#6cb6ff' },
-  { id: 'cloud', label: 'Cloud & IT', color: '#5fd4c0' },
-  { id: 'trans', label: 'Transformation & governance', color: '#f0b46a' }
+  { id: 'cyber', color: '#6cb6ff' },
+  { id: 'cloud', color: '#5fd4c0' },
+  { id: 'trans', color: '#f0b46a' }
 ];
 
 const tags = [
-  { id: 'cyber', group: 'cyber', label: 'Cybersecurity' },
-  { id: 'risk', group: 'cyber', label: 'Cyber risk' },
-  { id: 'aware', group: 'cyber', label: 'Awareness & phishing' },
-  { id: 'cloud', group: 'cloud', label: 'Cloud & IT ops' },
-  { id: 'bid', group: 'cloud', label: 'Bids & proposals' },
-  { id: 'gov', group: 'trans', label: 'Governance & PMO' },
-  { id: 'change', group: 'trans', label: 'Change management' },
-  { id: 'ai', group: 'trans', label: 'AI & data' }
+  { id: 'cyber', group: 'cyber' },
+  { id: 'risk', group: 'cyber' },
+  { id: 'aware', group: 'cyber' },
+  { id: 'cloud', group: 'cloud' },
+  { id: 'bid', group: 'cloud' },
+  { id: 'gov', group: 'trans' },
+  { id: 'change', group: 'trans' },
+  { id: 'ai', group: 'trans' }
 ];
 
 const missions = [
@@ -363,130 +366,55 @@ const missions = [
     group: 'trans',
     segments: [{ start: '2025-05', end: '2026-02' }, { start: '2026-06', end: null }],
     tags: ['change', 'ai', 'cloud'],
-    client: 'Major European Energy Utility',
-    role: 'Change management · IT operating-model transformation',
-    metric: { value: '600+', label: 'applications in scope' },
-    note: 'Back on the programme since June 2026 to build a business cockpit',
-    details: [
-      'Executed change management for an IT operating-model transformation covering 600+ applications.',
-      'Co-led the impact analysis that identified 13+ role groups (OMOC method) to qualify and measure change, internally and on the client side.',
-      'Ran 5 on-site workshops and 10+ awareness sessions and webinars, and kept change plans up to date for 6 entities.',
-      'Designed a communication kit for teams, managers and change ambassadors.',
-      'Built a Copilot AI agent for knowledge management and a Power BI hypercare reporting solution.'
-    ]
+    hasNote: true
   },
   {
     id: 'defence',
     group: 'cloud',
     segments: [{ start: '2025-02', end: '2025-05' }, { start: '2026-02', end: '2026-05' }],
-    tags: ['bid', 'cloud', 'change'],
-    client: 'Defence & Security Organisation',
-    role: 'Protected Cloud transformation bid · Phases 1, 3 & 4',
-    metric: { value: '7-yr', label: 'Cloud transformation programme' },
-    details: [
-      'Contributed to the response to a 7-year protected Cloud transformation tender.',
-      'Co-wrote the sections on Cloud Operating Model, cloud migration leadership, tech trends, change management, exit strategy and FinOps.',
-      'Coordinated 10+ contributors on pricing, the technical offer and task orders, working with 20+ senior leaders from 3 Capgemini entities and partners.',
-      'Prepared executive presentations for Capgemini Invent France leadership.'
-    ]
+    tags: ['bid', 'cloud', 'change']
   },
   {
     id: 'agency',
     group: 'cyber',
     segments: [{ start: '2025-01', end: '2025-02' }],
-    tags: ['aware', 'cyber'],
-    client: 'French Public Agency',
-    role: 'Cybersecurity awareness training for managers',
-    metric: { value: '4 wks', label: 'from brief to delivery' },
-    details: [
-      'Designed in 4 weeks a 3-hour cybersecurity workshop for managers, with interactive exercises, self-assessment and action planning.',
-      'Wrote a step-by-step train-the-trainer guide for future internal trainers.',
-      'Produced a tutorial video on the 3 golden rules of cybersecurity for managers and on building a yearly action plan.'
-    ]
+    tags: ['aware', 'cyber']
   },
   {
     id: 'gcs',
     group: 'cyber',
     segments: [{ start: '2024-11', end: '2024-12' }],
-    tags: ['aware', 'cyber'],
-    client: 'Global Technology & Consulting Group',
-    role: 'Energy & Utilities cybersecurity training',
-    metric: { value: 'E&U', label: 'sector-specific curriculum' },
-    details: [
-      'Developed a cybersecurity training for the Energy & Utilities sector covering industry risks, regulations and secure practices across the project lifecycle.',
-      'Interviewed account CISOs of major energy companies to frame content needs.',
-      'Led weekly reviews with an international client team, in English.'
-    ]
+    tags: ['aware', 'cyber']
   },
   {
     id: 'partnership',
     group: 'trans',
     segments: [{ start: '2024-06', end: '2024-10' }],
-    tags: ['gov'],
-    client: 'Banking IT Services Provider',
-    role: 'Strategic partnership governance',
-    metric: { value: 'SteerCo', label: 'partnership committees' },
-    details: [
-      'Prepared decks and reports for partnership committees (SteerCo, programme meetings).',
-      'Designed and ran a workshop with sales, delivery and financial-services leaders, including VPs, to co-build account action plans.',
-      'Tracked committee decisions and analysed partnership satisfaction surveys.'
-    ]
+    tags: ['gov']
   },
   {
     id: 'concessions',
     group: 'cyber',
     segments: [{ start: '2024-01', end: '2024-05' }],
-    tags: ['aware', 'cyber', 'gov'],
-    client: 'Global Infrastructure & Concessions Group',
-    role: 'Cyber culture, awareness & phishing programme',
-    metric: { value: '180k', label: 'users across 7 entities' },
-    details: [
-      'Assessed maturity across cyber-awareness drivers and co-developed a 2025–2027 roadmap of priority risks, target behaviours and KPIs.',
-      'Supported a 16-week awareness and phishing programme: 200+ campaign admins, 180k users, 7 entities; analysed around 90k user records.',
-      'Hosted 3 onboarding sessions (EN, FR, ES) for the new phishing platform and acted as PMO for the heads of cyber awareness.'
-    ]
+    tags: ['aware', 'cyber', 'gov']
   },
   {
     id: 'publicfin',
     group: 'trans',
     segments: [{ start: '2023-06', end: '2023-07' }],
-    tags: ['gov', 'change', 'cloud'],
-    client: 'French Public Administration',
-    role: 'Cloud programme governance',
-    metric: { value: 'RACI', label: 'for future cloud committees' },
-    details: [
-      'Prepared steering and operational committee decks and wrote the minutes.',
-      'Defined the RACI for future cloud committees.',
-      'Built a client-feedback deck to support a change-management proposal.'
-    ]
+    tags: ['gov', 'change', 'cloud']
   },
   {
     id: 'luxury',
     group: 'cyber',
     segments: [{ start: '2023-04', end: '2023-06' }],
-    tags: ['risk', 'cyber', 'aware'],
-    client: 'Global Luxury Group',
-    role: 'Group-wide cyber-risk framework',
-    metric: { value: '3-yr', label: 'maturity roadmap' },
-    details: [
-      'Supported the design and roll-out of a Group-wide cyber-risk framework aligned with ISO 31000, ISO 27005 and FAIR: governance, training, monitoring tools and a 3-year maturity roadmap.',
-      'Automated KPI and KRI monitoring for cyber-risk analysis (risk appetite) with Power Automate.',
-      'Prepared training for cyber professions and decks for multi-level risk governance committees.'
-    ]
+    tags: ['risk', 'cyber', 'aware']
   },
   {
     id: 'bank',
     group: 'cloud',
     segments: [{ start: '2023-01', end: '2023-04' }],
-    tags: ['cloud', 'gov'],
-    client: 'Leading European Bank',
-    role: 'PMO · Cloud migration programme',
-    metric: { value: '~140', label: 'apps on the roadmap' },
-    details: [
-      'Acted as PMO on a large-scale on-premise-to-Cloud migration programme; the roadmap covered around 140 applications.',
-      'Followed stream steering: committee decks and budget consumption monitoring.',
-      'Took part in operational bodies tracking KPIs, incidents and risks.'
-    ]
+    tags: ['cloud', 'gov']
   }
 ];
 
@@ -504,69 +432,70 @@ export default {
       flashingMission: null,
       emailStatus: '',
       scrolled: false,
-      pqcSteps: [
-        {
-          number: '01',
-          label: 'DISCOVER',
-          title: 'Cryptographic inventory',
-          description: 'Map where and how cryptography is used across applications, protocols and suppliers.'
-        },
-        {
-          number: '02',
-          label: 'ASSESS',
-          title: 'Quantum risk assessment',
-          description: 'Prioritise assets by data shelf-life and “harvest now, decrypt later” exposure.'
-        },
-        {
-          number: '03',
-          label: 'DESIGN',
-          title: 'Crypto-agility',
-          description: 'Design architectures that can swap algorithms without rebuilding systems.'
-        },
-        {
-          number: '04',
-          label: 'GOVERN',
-          title: 'Governance & roadmap',
-          description: 'Set ownership, policies and a migration roadmap aligned with regulators.'
-        },
-        {
-          number: '05',
-          label: 'PILOT',
-          title: 'Pilot implementations',
-          description: 'Prove the path with pilots built on NIST-selected algorithms.'
-        }
-      ],
-      earlierExperience: [
+      langOpen: false
+    };
+  },
+  computed: {
+    localeLinks() {
+      return [
+        { code: 'en', label: 'EN', name: 'English' },
+        { code: 'fr', label: 'FR', name: 'Français' },
+        { code: 'es', label: 'ES', name: 'Español' }
+      ];
+    },
+    currentLocaleLabel() {
+      return this.$i18n.locale.toUpperCase();
+    },
+    navItems() {
+      return ['profile', 'focus', 'missions', 'skills', 'education', 'contact'].map(id => ({
+        id: id === 'focus' ? 'focus' : id,
+        label: this.$t('cv.nav.' + id)
+      }));
+    },
+    figures() {
+      return [
+        { value: '3', suffix: '+', label: this.$t('cv.figures.years') },
+        { value: '9', suffix: '', label: this.$t('cv.figures.missions') },
+        { value: '10', suffix: '', label: this.$t('cv.figures.clients') },
+        { value: '6', suffix: '', label: this.$t('cv.figures.sectors') },
+        { value: '180', suffix: 'k', label: this.$t('cv.figures.users') },
+        { value: '4', suffix: '', label: this.$t('cv.figures.languages') }
+      ];
+    },
+    pqcSteps() {
+      return ['discover', 'assess', 'design', 'govern', 'pilot'].map((id, index) => ({
+        number: '0' + (index + 1),
+        label: this.$t('cv.focus.steps.' + id + '.label'),
+        title: this.$t('cv.focus.steps.' + id + '.title'),
+        description: this.$t('cv.focus.steps.' + id + '.description')
+      }));
+    },
+    earlierExperience() {
+      return [
         {
           dates: '2021-04 → 2021-08',
           company: 'Mantu',
           location: 'Vienna, AT',
-          role: 'Associate Software Architecture Engineer',
-          details: [
-            'Developed internal ERP/IS tools in an Agile team; main point of contact within a 4-engineer production team.',
-            'Wrote an article on test automation with Postman and Azure DevOps CI/CD pipelines.',
-            'C#, ASP.NET Core, SQL Server, Vue.js, Blazor, Docker, Azure DevOps.'
-          ]
+          role: this.$t('cv.earlier.mantu.role'),
+          details: this.$t('cv.earlier.mantu.details')
         },
         {
           dates: '2020-03 → 2021-04',
           company: 'ECE International',
           location: 'Paris, FR',
-          role: 'Secretary-General',
-          details: [
-            'Planned activities with the President, managers and the international office.',
-            'Coordinated 4+ activities for 11 exchange students and kept 20 members informed through COVID-19.',
-            'Handled legal and administrative follow-up.'
-          ]
+          role: this.$t('cv.earlier.ece.role'),
+          details: this.$t('cv.earlier.ece.details')
         }
-      ],
-      skillColumns: [
+      ];
+    },
+    skillColumns() {
+      return [
         {
-          title: 'Domains',
-          items: tags.map(tag => ({ tag: tag.id }))
+          title: this.$t('cv.skills.domains'),
+          items: this.tags.map(tag => ({ tag: tag.id }))
         },
         {
-          title: 'Frameworks & methods',
+          title: this.$t('cv.skills.frameworks'),
           items: [
             { label: 'NIST PQC (FIPS 203–205)' }, { label: 'ISO 27005' }, { label: 'ISO 31000' },
             { label: 'FAIR' }, { label: 'OMOC' }, { label: 'RACI' }, { label: 'Agile' },
@@ -574,7 +503,7 @@ export default {
           ]
         },
         {
-          title: 'Tools & technology',
+          title: this.$t('cv.skills.tools'),
           items: [
             { label: 'Microsoft 365' }, { label: 'Power BI' }, { label: 'Power Automate' },
             { label: 'Copilot agents' }, { label: 'OutThink' }, { label: 'Azure DevOps' },
@@ -582,49 +511,31 @@ export default {
             { label: 'Docker' }, { label: 'SQL Server' }
           ]
         }
-      ],
-      education: [
-        { dates: '2022 → 2023', school: 'Audencia', detail: 'MSc in Management-Engineering · Management & Consulting' },
-        { dates: '2022', school: 'Harvard Division of Continuing Education', detail: 'Professional Development · Management & Cybersecurity' },
-        { dates: '2018 → 2022', school: 'ECE Paris, Engineering School', detail: 'Engineer’s degree · Information Systems & Cybersecurity' },
-        { dates: '2019', school: 'Bangor University (UK)', detail: 'Exchange semester · Electronic Engineering' },
-        { dates: '2017', school: 'Lycée Français de Saint-Domingue', detail: 'French Scientific Baccalaureate · Biology & Geology major' }
-      ],
-      languages: [
-        { name: 'English', level: 'Native / bilingual', proficiency: 100 },
-        { name: 'French', level: 'Native / bilingual', proficiency: 100 },
-        { name: 'Spanish', level: 'Professional working', proficiency: 80 },
-        { name: 'Haitian Creole', level: 'Professional working', proficiency: 75 }
-      ],
-      awards: [
-        '1st place, C’Génial science competition, team “Spectrofacile”',
-        '3rd place, Olympiades de Physique, team “Spectrofacile”',
-        'Excellence-Major Scholarship',
-        'Certified Design Thinker',
-        'Occupational Risk Prevention Basics'
-      ]
-    };
-  },
-  computed: {
-    navItems() {
-      return [
-        { id: 'profile', label: 'Profile' },
-        { id: 'focus', label: 'PQC focus' },
-        { id: 'missions', label: 'Missions' },
-        { id: 'skills', label: 'Skills' },
-        { id: 'education', label: 'Education' },
-        { id: 'contact', label: 'Contact' }
       ];
     },
-    figures() {
+    education() {
       return [
-        { value: '3', suffix: '+', label: 'years at Capgemini Invent' },
-        { value: '9', suffix: '', label: 'missions' },
-        { value: '10', suffix: '', label: 'clients' },
-        { value: '6', suffix: '', label: 'sectors' },
-        { value: '180', suffix: 'k', label: 'users reached by awareness programmes' },
-        { value: '4', suffix: '', label: 'working languages' }
+        { dates: '2022 → 2023', school: 'Audencia', detail: this.$t('cv.education.items.audencia') },
+        { dates: '2022', school: 'Harvard Division of Continuing Education', detail: this.$t('cv.education.items.harvard') },
+        { dates: '2018 → 2022', school: 'ECE Paris, Engineering School', detail: this.$t('cv.education.items.ece') },
+        { dates: '2019', school: 'Bangor University (UK)', detail: this.$t('cv.education.items.bangor') },
+        { dates: '2017', school: 'Lycée Français de Saint-Domingue', detail: this.$t('cv.education.items.lycee') }
       ];
+    },
+    languages() {
+      return [
+        { id: 'english', proficiency: 100 },
+        { id: 'french', proficiency: 100 },
+        { id: 'spanish', proficiency: 80 },
+        { id: 'creole', proficiency: 75 }
+      ].map(language => ({
+        name: this.$t('cv.languages.' + language.id + '.name'),
+        level: this.$t('cv.languages.' + language.id + '.level'),
+        proficiency: language.proficiency
+      }));
+    },
+    awards() {
+      return this.$t('cv.awards');
     },
     currentYear() {
       return new Date().getFullYear();
@@ -641,12 +552,20 @@ export default {
       return Math.max(0, Math.min(100, (month + now.getDate() / 31) / 48 * 100));
     }
   },
+  head() {
+    return {
+      htmlAttrs: { lang: this.$i18n.locale },
+      meta: [{ hid: 'description', name: 'description', content: this.$t('cv.meta.description') }]
+    };
+  },
   mounted() {
     window.addEventListener('scroll', this.onScroll, { passive: true });
+    document.addEventListener('click', this.onDocumentClick);
     this.onScroll();
   },
   beforeDestroy() {
     window.removeEventListener('scroll', this.onScroll);
+    document.removeEventListener('click', this.onDocumentClick);
   },
   methods: {
     groupColor(groupId) {
@@ -654,7 +573,13 @@ export default {
       return group ? group.color : '#6cb6ff';
     },
     tagById(tagId) {
-      return this.tags.find(tag => tag.id === tagId) || { label: tagId, group: 'cyber' };
+      return this.tags.find(tag => tag.id === tagId) || { id: tagId, group: 'cyber' };
+    },
+    tagLabel(tagId) {
+      return this.$t('cv.tags.' + tagId);
+    },
+    mt(mission, field) {
+      return this.$t('cv.missions.' + mission.id + '.' + field);
     },
     tagCount(tagId) {
       return this.missions.filter(mission => mission.tags.includes(tagId)).length;
@@ -701,7 +626,7 @@ export default {
       };
     },
     segmentLabel(segment) {
-      return segment.start.replace('-', '.') + ' → ' + (segment.end ? segment.end.replace('-', '.') : 'present');
+      return segment.start.replace('-', '.') + ' → ' + (segment.end ? segment.end.replace('-', '.') : this.$t('cv.missionsSection.present'));
     },
     showMission(missionId) {
       const mission = this.missions.find(item => item.id === missionId);
@@ -718,6 +643,13 @@ export default {
         }, 1200);
       });
     },
+    closeLang() {
+      this.langOpen = false;
+    },
+    onDocumentClick(event) {
+      const root = this.$refs.langSwitch;
+      if (this.langOpen && root && !root.contains(event.target)) this.closeLang();
+    },
     onScroll() {
       this.scrolled = window.pageYOffset > 500;
     },
@@ -727,9 +659,9 @@ export default {
     async copyEmail() {
       try {
         await navigator.clipboard.writeText('bentanpro@gmail.com');
-        this.emailStatus = 'Copied';
+        this.emailStatus = this.$t('cv.contact.copied');
       } catch (error) {
-        this.emailStatus = 'Copy unavailable';
+        this.emailStatus = this.$t('cv.contact.copyUnavailable');
       }
       window.setTimeout(() => {
         this.emailStatus = '';
@@ -917,6 +849,66 @@ html {
   color: var(--fg);
 }
 
+.cv-page .lang-switch {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.cv-page .lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cv-page .lang-caret {
+  font-size: 10px;
+}
+
+.cv-page .lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 150px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+}
+
+.cv-page .lang-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.cv-page .lang-menu a b {
+  min-width: 22px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.cv-page .lang-menu a:hover,
+.cv-page .lang-menu a:focus-visible {
+  background: var(--line);
+  color: var(--fg);
+}
+
+.cv-page .lang-menu a.active {
+  color: var(--accent);
+}
+
 .cv-page .lang-mark {
   flex-shrink: 0;
   padding: 3px 10px;
@@ -925,6 +917,11 @@ html {
   color: var(--muted);
   font-family: var(--f-mono);
   font-size: 11px;
+  text-decoration: none;
+}
+
+.cv-page .lang-mark:hover {
+  color: var(--fg);
 }
 
 .cv-page .hero {
@@ -1789,7 +1786,7 @@ html {
     display: none;
   }
 
-  .cv-page .lang-mark {
+  .cv-page .lang-switch {
     margin-left: auto;
   }
 

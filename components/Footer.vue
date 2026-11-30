@@ -1,6 +1,6 @@
 <template>
-  <v-footer padless>
-    <v-card flat tile class="flex text-center">
+  <v-footer padless color="footer">
+    <v-card flat tile color="transparent" class="flex text-center">
       <v-card-text class="footer-style white--text text-subtitle-1">
         <v-card-text>
           <v-btn v-for="item in items" :key="item.title" :href="item.href" link class="mx-4 white--text" icon>
@@ -36,9 +36,3 @@ export default {
   }),
 }
 </script>
-
-<style>
-.footer-style {
-  background-image: url('@/assets/img/low-poly-grid-banner.svg');
-}
-</style>

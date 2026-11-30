@@ -78,29 +78,31 @@ export default {
       themes: {
         dark: {
           primary: colors.shades.black,
-          accent: colors.purple.darken3,
-          accent2: '#601d89',
-          accentDarken: colors.deepPurple.base,
+          accent: '#6cb6ff',
+          accent2: '#6cb6ff',
+          accentDarken: '#6cb6ff',
           secondary: colors.indigo.darken4,
           info: colors.teal.lighten1,
           warning: colors.amber.base,
           error: colors.deepOrange.accent4,
           success: colors.green.accent3,
           darken: colors.grey.lighten3,
-          complement: colors.shades.white
+          complement: colors.shades.white,
+          footer: '#0b5cad'
         },
         light: {
           primary: colors.shades.white,
-          accent: colors.purple.darken3,
-          accent2: '#601d89',
-          accentDarken: colors.deepPurple.base,
+          accent: '#0b5cad',
+          accent2: '#0b5cad',
+          accentDarken: '#0b5cad',
           secondary: colors.indigo.darken4,
           info: colors.teal.lighten1,
           warning: colors.amber.base,
           error: colors.deepOrange.accent4,
           success: colors.green.accent3,
           darken: colors.grey.darken4,
-          complement: colors.shades.black
+          complement: colors.shades.black,
+          footer: '#0b5cad'
         }
       }
     }
@@ -109,7 +111,7 @@ export default {
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {},
   loading: {
-    color: '#601d89',
+    color: '#6cb6ff',
     height: '5px'
   }
 }
