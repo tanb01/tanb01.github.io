@@ -38,7 +38,7 @@
     <v-main :class="[$vuetify.breakpoint.lgAndUp ? 'ma-0 pa-0' : 'ma-0 pa-0']">
       <Nuxt />
     </v-main>
-    <ScrollToTopButton v-bind:lastScrollPosition="lastScrollPosition" />
+    <ScrollToTopButton v-if="!isPortfolioHome" v-bind:lastScrollPosition="lastScrollPosition" />
     <Footer />
   </v-app>
 </template>
@@ -97,6 +97,11 @@ export default {
         // }
       ],
     };
+  },
+  computed: {
+    isPortfolioHome() {
+      return this.$route.name && this.$route.name.indexOf('index___') === 0;
+    }
   },
   beforeDestroy() {
     window.removeEventListener("scroll", this.onScroll);
