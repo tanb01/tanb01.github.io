@@ -1,47 +1,53 @@
 <template>
-  <v-app dark>
-    <h1 v-if="error.statusCode === 404">
-      <NotFoundPage />
-    </h1>
-    <h1 v-else>
-      {{ otherError }}
-    </h1>
-  </v-app>
+  <div class="error-page">
+    <p class="error-code">{{ error.statusCode }}</p>
+    <h1>{{ error.statusCode === 404 ? $t('error.notFound') : $t('error.other') }}</h1>
+    <nuxt-link :to="localePath('/')">{{ $t('error.back') }}</nuxt-link>
+  </div>
 </template>
 
 <script>
-import NotFoundPage from "@/components/NotFound";
-
 export default {
-  name: 'EmptyLayout',
-  layout: 'empty',
+  name: 'ErrorLayout',
   props: {
-    error: {
-      type: Object,
-      default: null
-    },
-
-  },
-  components: {
-    NotFoundPage
-  },
-  data() {
-    return {
-      pageNotFound: '404 Not Found',
-      otherError: 'An error occurred'
-    }
+    error: { type: Object, default: () => ({ statusCode: 500 }) }
   },
   head() {
-    const title = this.error.statusCode === 404 ? this.pageNotFound : this.otherError
     return {
-      title
-    }
+      title: this.error.statusCode === 404 ? this.$t('error.notFound') : this.$t('error.other')
+    };
   }
-}
+};
 </script>
 
-<style scoped>
-h1 {
-  font-size: 20px;
+<style>
+.error-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #07090d;
+  color: #eef2f7;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+.error-page .error-code {
+  color: #6cb6ff;
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: 14px;
+  letter-spacing: .14em;
+}
+
+.error-page h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 600;
+}
+
+.error-page a {
+  margin-top: 8px;
+  color: #6cb6ff;
 }
 </style>

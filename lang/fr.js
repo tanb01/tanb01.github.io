@@ -1,225 +1,275 @@
-import cv from './cv/fr'
-
+// Contenu de la page CV. Garder la même structure que en/fr/es.
 export default {
-  cv,
-  navbar: {
-    home: 'Accueil',
-    about: 'A propos',
-    projects: 'Projets',
-    experience: 'Expérience',
-    education: 'Education'
+  meta: {
+    description: 'Benjamin Tan, Consultant CIO Advisory chez Capgemini Invent : cybersécurité, cryptographie post-quantique et transformation cloud.'
   },
-  footer: {
-    copyright: "Réalisé par ",
+  aria: {
+    sections: 'Sections de la page',
+    home: 'Benjamin Tan, accueil',
+    language: 'Langue de la page',
+    filter: 'Filtrer les missions par compétence',
+    categories: 'Catégories de missions',
+    timeline: 'Chronologie des missions, de 2023 à 2026',
+    scrollTop: 'Retour en haut de page'
+  },
+  nav: {
+    profile: 'Profil',
+    focus: 'Focus PQC',
+    missions: 'Missions',
+    skills: 'Compétences',
+    education: 'Formation',
+    contact: 'Contact'
   },
   hero: {
-    greeting: "Bonjour,",
-    name: "Je suis Ben.",
-    position: "Consultant en stratégie le jour,",
-    firstTitle: "ingénieur en cybersécurité",
-    secondTitle: "développeur de logiciels",
-    thirdTitle: "développeur web",
-    endQuote: "la nuit.",
-    objective: "Conseil et développement de projets sécurisés pour les humains à travers le monde.",
+    eyebrow: 'CIO Advisory · Capgemini Invent · Business Technology',
+    titleStart: 'Une transformation sécurisée, du cloud à l’ère ',
+    titleAccent: 'post-quantique.',
+    role: 'Consultant, CIO Advisory',
+    lead: 'J’accompagne les DSI et les responsables technologiques dans la définition de leurs stratégies cybersécurité et cloud, puis dans leur traduction en feuilles de route que leurs équipes peuvent livrer.',
+    explore: 'Découvrir les missions'
   },
-  about: {
-    title: "A propos",
-    quote: `"Équilibrer la sécurité et la commodité"`,
-    description: `<p>Je suis un <strong class="highlighted-content">consultant en stratégie et transformation</strong> et je travail sur des projets de <strong class="highlighted-content">cybersécurité</strong> et de <strong class="highlighted-content">cloud.</strong> J'accompagne les clients dans la conception de leur cadre de sécurité et dans leurs migrations vers le cloud. Je suis titulaire d'un double master, respectivement en <strong class="highlighted-content">ingénierie en cybersécurité</strong> et en <strong class="highlighted-content">conseil en management.</strong> Avec les connaissances et les outils de ces deux mondes,<strong class="highlighted-content"> je protège mes clients des cybercriminels dans leurs opérations quotidiennes.</strong></p><p> Je suis dynamique, analytique et j'optimise constamment mes méthodes. L'envie d'acquérir plus de connaissances m'a amené à travailler dans plusieurs pays comme les <strong class="highlighted-content">États-Unis, la France et l'Autriche.</strong></p>`,
+  figures: {
+    years: 'ans chez Capgemini Invent',
+    missions: 'missions',
+    clients: 'clients',
+    sectors: 'secteurs',
+    users: 'utilisateurs touchés par des programmes de sensibilisation',
+    languages: 'langues de travail'
   },
-  projects: {
-    title: "Projets vedettes",
-    quote: `"La somme des efforts répétés"`,
-    firstTab: "Conseil",
-    secondTab: "Ingénierie",
-    featured: [
-      {
-        consulting: [
-          {
-            name: "Migration cloud pour un leader bancaire",
-            startDate: "2023-01-16",
-            endDate: "2023-04-24",
-            city: "Luxembourg",
-            description: "Pilotage d'un comité de projet de migration vers le cloud pour un leader du secteur bancaire. Identification des options clés pour réduire la consommation budgétaire. Suivi des plans d'action en coopération avec plus de 8 collaborateurs.",
-            country: "Luxembourg",
-            tags: [
-              "Cloud",
-              "Gestion des opérations",
-              "Power BI",
-              "Analyse budgétaire",
-              "Banque"
-            ],
-            id: "5"
-          },
-          {
-            name: "Cadre de risques cyber pour un géant du luxe",
-            startDate: "2023-04-22",
-            endDate: "2023-06-16",
-            city: "Paris",
-            description: "Élaboration de formations sur le cadre des risques de cybersécurité pour un groupe de luxe. Définition des comités de gouvernance de risques à plusieurs niveaux et étude de la méthodologie FAIR pour la quantification des risques.",
-            country: "France",
-            tags: [
-              "Cybersécurité",
-              "Gouvernance",
-              "ISO27005",
-              "FAIR",
-              "Gestion des riques cyber",
-              "Luxe"
-            ],
-            id: "4"
-          },
-          {
-            name: "Planning de migration cloud dans le secteur public",
-            startDate: "2023-06-12",
-            endDate: "2023-07-13",
-            city: "Paris",
-            description: "Élaboration de plans et d'une matrice RACI pour un projet de migration vers le cloud. Formation, intégration et gestion de la nouvelle recrue.",
-            country: "France",
-            tags: [
-              "Cloud",
-              "Gestion des opérations",
-              "Planning",
-              "RACI",
-              "Secteur public français"
-            ],
-            id: "3"
-          },
-          {
-            name: "Sensibilisation à la confiance zéro",
-            startDate: "2023-03-21",
-            endDate: "2023-04-21",
-            city: "Paris",
-            description: "Présentation d'un microlearning sur la confiance zéro pour la communauté cybersécurité, qui a été re-présenté lors d'un événement mondial organisé par l'entreprise.",
-            country: "France",
-            tags: [
-              "Cybersécurité",
-              "Confiance zéro",
-              "Confiance et sécurité numérique",
-              "Microapprentissage"
-            ],
-            id: "2"
-          },
-          {
-            name: "Conseil pour un leader du développement international",
-            startDate: "2022-10-18",
-            endDate: "2022-12-01",
-            city: "Nantes",
-            description: "Rencontre avec les dirigeants régionaux et élaboration d'options permettant à l'entreprise de passer de prestataire de services à conseiller de confiance pour ses partenaires.",
-            country: "France",
-            tags: [
-              "Conseil",
-              "Recherche"
-            ],
-            id: "1"
-          },
-          {
-            name: "Stratégie de sensibilisation à la cyber sécurité pour une entreprise multinationale",
-            startDate: "2024-01-08",
-            endDate: "2024-05-31",
-            city: "Nanterre",
-            description: "A mené une évaluation de la sensibilisation à la cybersécurité et a développé une stratégie sur 3 ans avec une équipe de collègues. A agi en tant que PMO pour faciliter l'intégration et l'adoption d'une nouvelle plateforme de phishing, OutThink. A intégré plus de 44 collaborateurs en Europe, APAC, LATAM, NA en anglais, français et espagnol.",
-            country: "France",
-            tags: [
-              "Conseil en stratégie",
-              "Sensibilisation à la cybersécurité",
-              "Culture de la cybersécurité ",
-              "Hammeçonnage",
-              "OutThink",
-              "Coordinateur de projet"
-            ],
-            id: "6"
-          }
-        ],
-        engineering: [
-          {
-            name: "Développement de PGI et d'outils de SI",
-            startDate: "2021-04-01",
-            endDate: "2021-08-01",
-            city: "Vienne",
-            description: "Développement et amélioration d'outils internes PGI/SI avec une équipe de 4 ingénieurs en appliquant une méthodologie Agile avec Scrum. A agi comme un point de contact principal au sein de l'équipe de production. Automatisation de plus de 20 tests avec Postman et Azure DevOps CI/CD pipelines et rédaction de l'article correspondant.",
-            country: "Autriche",
-            tags: [
-              "ERP",
-              "Développement de logiciels",
-              "Tests",
-              "CI/CD",
-              "Agile",
-              "Scrum",
-              "Postman",
-              "Azure DevOps"
-            ],
-            id: "0"
-          }
-        ]
-      }
-    ]
+  profile: {
+    eyebrow: 'Profil',
+    title: 'Formation d’ingénierie, métier de conseil.',
+    p1: 'Avec un parcours en <strong>ingénierie de la cybersécurité</strong> et en développement logiciel, j’ai rejoint l’équipe Business Technology de Capgemini Invent en 2023. J’accompagne les directions informatiques, de la définition stratégique des schémas directeurs jusqu’à la mise en œuvre des modèles opérationnels cibles.',
+    p2: 'Mes missions couvrent la <strong>stratégie, le risque et la sensibilisation en cybersécurité</strong>, la <strong>transformation cloud et IT</strong>, la gouvernance et la conduite du changement, dans la banque, le luxe, l’énergie, les infrastructures, la défense et le secteur public.',
+    p3: 'J’explore également la façon dont l’<strong>IA transforme la cyberdéfense</strong>, de la détection d’anomalies à la sécurité par la déception, et je conçois des agents IA et des outils de données là où ils aident les équipes à mieux travailler.'
   },
-  experience: {
-    title: "Expérience",
-    quote: `"La seule source de connaissance"`,
-    experiences: [
-      {
-        position: "Consultant en stratégie et transformation",
-        company: "Capgemini Invent",
-        city: "Paris",
-        country: "France",
-        startDate: "2023-01-16",
-        endDate: "2023-07-13",
-        logo: "capgemini-invent-logo.jpg",
-        id: "1"
+  focus: {
+    eyebrow: 'Focus actuel · Cryptographie post-quantique',
+    title: 'Rendre les organisations résistantes au quantique avant le Q-day.',
+    lead: 'Je suis le point de contact France des initiatives de cryptographie post-quantique de Capgemini Invent : sensibilisation, montée en compétences et feuilles de route clients. Avec mon équipe, j’ai développé l’offre de stratégie PQC L2, construite en cinq étapes.',
+    agility: 'Crypto-agilité dès la conception',
+    steps: {
+      discover: {
+        label: 'DÉCOUVRIR',
+        title: 'Inventaire cryptographique',
+        description: 'Cartographier où et comment la cryptographie est utilisée dans les applications, les protocoles et chez les fournisseurs.'
       },
-      {
-        position: "Ingénieur d'architecture de logiciel",
-        company: "Mantu",
-        city: "Vienne",
-        country: "Autriche",
-        startDate: "2021-04-01",
-        endDate: "2021-08-01",
-        logo: "mantu-logo.jpg",
-        id: "0"
+      assess: {
+        label: 'ÉVALUER',
+        title: 'Évaluation du risque quantique',
+        description: 'Prioriser les actifs selon la durée de vie des données et l’exposition au « harvest now, decrypt later ».'
+      },
+      design: {
+        label: 'CONCEVOIR',
+        title: 'Crypto-agilité',
+        description: 'Concevoir des architectures capables de changer d’algorithmes sans reconstruire les systèmes.'
+      },
+      govern: {
+        label: 'GOUVERNER',
+        title: 'Gouvernance et feuille de route',
+        description: 'Définir les responsabilités, les politiques et une feuille de route de migration alignée avec les régulateurs.'
+      },
+      pilot: {
+        label: 'PILOTER',
+        title: 'Implémentations pilotes',
+        description: 'Valider la trajectoire avec des pilotes basés sur les algorithmes sélectionnés par le NIST.'
       }
-    ]
+    }
+  },
+  missionsSection: {
+    eyebrow: 'Missions · 2023 → aujourd’hui',
+    title: 'Neuf missions, dix clients, six secteurs.',
+    lead: 'Filtrez par compétence, sélectionnez un segment de la chronologie ou ouvrez une mission pour le détail. Les clients sont décrits par secteur.',
+    all: 'Toutes',
+    empty: 'Aucune mission ne correspond à cette compétence.',
+    earlier: 'Avant Capgemini Invent',
+    present: 'aujourd’hui'
+  },
+  groups: {
+    cyber: 'Cybersécurité',
+    cloud: 'Cloud et IT',
+    trans: 'Transformation et gouvernance'
+  },
+  tags: {
+    cyber: 'Cybersécurité',
+    risk: 'Cyber-risque',
+    aware: 'Sensibilisation et phishing',
+    cloud: 'Cloud et opérations IT',
+    bid: 'Réponses à appels d’offres',
+    gov: 'Gouvernance et PMO',
+    change: 'Conduite du changement',
+    ai: 'IA et data'
+  },
+  missions: {
+    utility: {
+      client: 'Grand énergéticien européen',
+      role: 'Conduite du changement · Transformation du modèle opérationnel IT',
+      metricValue: '600+',
+      metricLabel: 'applications concernées',
+      note: 'De retour sur le programme depuis juin 2026 pour construire un cockpit métier',
+      details: [
+        'Pilotage de la conduite du changement d’une transformation du modèle opérationnel IT couvrant plus de 600 applications.',
+        'Co-animation de l’analyse d’impact ayant identifié plus de 13 groupes de rôles (méthode OMOC) pour qualifier et mesurer le changement, côté interne et côté client.',
+        'Animation de 5 ateliers sur site et de plus de 10 sessions de sensibilisation et webinaires, et mise à jour des plans de changement pour 6 entités.',
+        'Conception d’un kit de communication pour les équipes, les managers et les ambassadeurs du changement.',
+        'Création d’un agent IA Copilot pour la gestion des connaissances et d’une solution de reporting Power BI pour l’hypercare.'
+      ]
+    },
+    defence: {
+      client: 'Organisation de défense et de sécurité',
+      role: 'Réponse à un appel d’offres de transformation Cloud protégé · Phases 1, 3 et 4',
+      metricValue: '7 ans',
+      metricLabel: 'programme de transformation Cloud',
+      details: [
+        'Contribution à la réponse à un appel d’offres de transformation vers un Cloud protégé d’une durée de 7 ans.',
+        'Co-rédaction des sections sur le modèle opérationnel Cloud, le pilotage de la migration cloud, les tendances technologiques, la conduite du changement, la stratégie de sortie et le FinOps.',
+        'Coordination de plus de 10 contributeurs sur le chiffrage, l’offre technique et les bons de commande, avec plus de 20 dirigeants de 3 entités Capgemini et de partenaires.',
+        'Préparation de présentations exécutives pour la direction de Capgemini Invent France.'
+      ]
+    },
+    agency: {
+      client: 'Agence publique française',
+      role: 'Formation de sensibilisation à la cybersécurité pour les managers',
+      metricValue: '4 sem.',
+      metricLabel: 'du brief à la livraison',
+      details: [
+        'Conception en 4 semaines d’un atelier de cybersécurité de 3 heures pour les managers, avec exercices interactifs, auto-évaluation et plan d’action.',
+        'Rédaction d’un guide pas à pas « former les formateurs » pour les futurs formateurs internes.',
+        'Réalisation d’une vidéo tutorielle sur les 3 règles d’or de la cybersécurité pour les managers et sur la construction d’un plan d’action annuel.'
+      ]
+    },
+    gcs: {
+      client: 'Groupe mondial de technologie et de conseil',
+      role: 'Formation cybersécurité Énergie et Utilities',
+      metricValue: 'E&U',
+      metricLabel: 'cursus spécifique au secteur',
+      details: [
+        'Développement d’une formation cybersécurité pour le secteur Énergie et Utilities couvrant les risques du secteur, les réglementations et les pratiques sécurisées tout au long du cycle de vie des projets.',
+        'Entretiens avec les RSSI de grands comptes du secteur de l’énergie pour cadrer les besoins de contenu.',
+        'Animation de revues hebdomadaires avec une équipe cliente internationale, en anglais.'
+      ]
+    },
+    partnership: {
+      client: 'Prestataire de services IT pour la banque',
+      role: 'Gouvernance d’un partenariat stratégique',
+      metricValue: 'SteerCo',
+      metricLabel: 'comités de partenariat',
+      details: [
+        'Préparation des présentations et des rapports pour les comités de partenariat (SteerCo, points programme).',
+        'Conception et animation d’un atelier avec les responsables des ventes, de la delivery et des services financiers, dont des VP, pour co-construire les plans d’action des comptes.',
+        'Suivi des décisions des comités et analyse des enquêtes de satisfaction du partenariat.'
+      ]
+    },
+    concessions: {
+      client: 'Groupe mondial d’infrastructures et de concessions',
+      role: 'Culture cyber, sensibilisation et programme de phishing',
+      metricValue: '180k',
+      metricLabel: 'utilisateurs dans 7 entités',
+      details: [
+        'Évaluation de la maturité sur les leviers de sensibilisation cyber et co-construction d’une feuille de route 2025–2027 : risques prioritaires, comportements cibles et KPI.',
+        'Appui à un programme de sensibilisation et de phishing de 16 semaines : plus de 200 administrateurs de campagnes, 180k utilisateurs, 7 entités ; analyse d’environ 90k fiches utilisateurs.',
+        'Animation de 3 sessions d’onboarding (EN, FR, ES) pour la nouvelle plateforme de phishing et PMO auprès des responsables de la sensibilisation cyber.'
+      ]
+    },
+    publicfin: {
+      client: 'Administration publique française',
+      role: 'Gouvernance d’un programme cloud',
+      metricValue: 'RACI',
+      metricLabel: 'pour les futurs comités cloud',
+      details: [
+        'Préparation des présentations des comités de pilotage et opérationnels et rédaction des comptes rendus.',
+        'Définition du RACI des futurs comités cloud.',
+        'Création d’une présentation de retours clients pour appuyer une proposition de conduite du changement.'
+      ]
+    },
+    luxury: {
+      client: 'Groupe mondial de luxe',
+      role: 'Cadre de gestion du cyber-risque à l’échelle du Groupe',
+      metricValue: '3 ans',
+      metricLabel: 'feuille de route de maturité',
+      details: [
+        'Appui à la conception et au déploiement d’un cadre de gestion du cyber-risque à l’échelle du Groupe, aligné sur ISO 31000, ISO 27005 et FAIR : gouvernance, formation, outils de suivi et feuille de route de maturité sur 3 ans.',
+        'Automatisation du suivi des KPI et KRI pour l’analyse du cyber-risque (appétence au risque) avec Power Automate.',
+        'Préparation de formations pour les métiers de la cyber et de présentations pour des comités de gouvernance des risques à plusieurs niveaux.'
+      ]
+    },
+    bank: {
+      client: 'Grande banque européenne',
+      role: 'PMO · Programme de migration cloud',
+      metricValue: '~140',
+      metricLabel: 'applications dans la feuille de route',
+      details: [
+        'PMO d’un programme de migration à grande échelle du on-premise vers le Cloud ; la feuille de route couvrait environ 140 applications.',
+        'Suivi du pilotage des streams : présentations de comités et suivi de la consommation budgétaire.',
+        'Participation aux instances opérationnelles de suivi des KPI, des incidents et des risques.'
+      ]
+    }
+  },
+  earlier: {
+    mantu: {
+      role: 'Ingénierie d’architecture logicielle (associate)',
+      details: [
+        'Développement d’outils ERP/SI internes au sein d’une équipe Agile ; principal point de contact d’une équipe de production de 4 ingénieurs.',
+        'Rédaction d’un article sur l’automatisation des tests avec Postman et les pipelines CI/CD Azure DevOps.',
+        'C#, ASP.NET Core, SQL Server, Vue.js, Blazor, Docker, Azure DevOps.'
+      ]
+    },
+    ece: {
+      role: 'Secrétariat général',
+      details: [
+        'Planification des activités avec le Président, les responsables et le bureau international.',
+        'Coordination de plus de 4 activités pour 11 étudiants en échange et information de 20 membres pendant la COVID-19.',
+        'Suivi juridique et administratif.'
+      ]
+    }
+  },
+  skills: {
+    eyebrow: 'Compétences',
+    title: 'Ce que j’apporte à un programme.',
+    lead: 'Sélectionnez un domaine pour voir les missions où je l’ai appliqué.',
+    domains: 'Domaines',
+    frameworks: 'Référentiels et méthodes',
+    tools: 'Outils et technologies'
   },
   education: {
-    title: "Education",
-    quote: `"On n'est jamais trop instruit"`,
-    schools: [
-      {
-        logo: "harvard-university-logo.svg",
-        startDate: "2022-06-01",
-        degree: "Ecole d'été",
-        fieldOfStudy: "Leadership & cybersécurité",
-        endDate: "2022-07-01",
-        name: "Harvard",
-        id: "3"
-      },
-      {
-        logo: "audencia-logo.jpg",
-        startDate: "2022-02-01",
-        degree: "MSc Management-Ingénierie",
-        fieldOfStudy: "Management & Conseil",
-        endDate: "2023-06-01",
-        name: "Audencia",
-        id: "2"
-      },
-      {
-        logo: "bangor-university-logo.png",
-        degree: "Semestre à l'étranger",
-        fieldOfStudy: "Ingénierie électronique",
-        endDate: "2019-12-01",
-        name: "Université de Bangor",
-        startDate: "2019-09-01",
-        id: "1"
-      },
-      {
-        logo: "ece-logo.jpg",
-        degree: "Diplôme d'ingénieur",
-        fieldOfStudy: "Systèmes d'information & cybersécurité",
-        endDate: "2023-06-01",
-        name: "ECE",
-        startDate: "2018-03-01",
-        id: "0"
-      }
-    ]
+    eyebrow: 'Formation',
+    title: 'Ingénierie, management et quelques prix.',
+    languagesTitle: 'Langues',
+    awardsTitle: 'Distinctions et certifications',
+    items: {
+      audencia: 'MSc Management-Ingénierie · Management et Conseil',
+      harvard: 'Développement professionnel · Management et Cybersécurité',
+      ece: 'Diplôme d’ingénieur · Systèmes d’information et Cybersécurité',
+      bangor: 'Semestre d’échange · Ingénierie électronique',
+      lycee: 'Baccalauréat scientifique français · Spécialité SVT'
+    }
+  },
+  languages: {
+    english: { name: 'Anglais', level: 'Langue maternelle / bilingue' },
+    french: { name: 'Français', level: 'Langue maternelle / bilingue' },
+    spanish: { name: 'Espagnol', level: 'Usage professionnel' },
+    creole: { name: 'Créole haïtien', level: 'Usage professionnel' }
+  },
+  awards: [
+    '1re place, concours scientifique C’Génial, équipe « Spectrofacile »',
+    '3e place, Olympiades de Physique, équipe « Spectrofacile »',
+    'Bourse d’excellence Major',
+    'Certification Design Thinker',
+    'Notions de base de la prévention des risques professionnels'
+  ],
+  contact: {
+    eyebrow: 'Contact',
+    title: 'Parlons de votre prochaine transformation.',
+    copy: 'Copier l’e-mail',
+    copied: 'Copié',
+    copyUnavailable: 'Copie indisponible'
+  },
+  footer: {
+    note: 'Les noms de clients ne sont pas communiqués ; les missions sont décrites par secteur.'
+  },
+  error: {
+    notFound: 'Page introuvable',
+    other: 'Une erreur s’est produite',
+    back: 'Retour au CV'
   }
 }
