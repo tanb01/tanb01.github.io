@@ -21,10 +21,10 @@ export default {
     contact: 'Contact'
   },
   hero: {
-    eyebrow: 'CIO Advisory · Capgemini Invent · Business Technology',
+    eyebrow: 'CIO Advisory · Capgemini Invent',
     titleStart: 'Secure transformation, from cloud to ',
     titleAccent: 'quantum-safe.',
-    role: 'Consultant, CIO Advisory',
+    role: 'Strategy Consultant',
     lead: 'I help CIOs and technology leaders shape cybersecurity and cloud strategies, then turn them into roadmaps their teams can deliver.',
     explore: 'Explore missions'
   },
@@ -39,7 +39,7 @@ export default {
   profile: {
     eyebrow: 'Profile',
     title: 'Engineer by training. Consultant by craft.',
-    p1: 'With a background in <strong>cybersecurity engineering</strong> and software development, I joined Capgemini Invent’s Business Technology team in 2023. I work with IT leadership from the strategic definition of master plans through to the implementation of target operating models.',
+    p1: 'With a background in <strong>cybersecurity engineering</strong> and software development, I joined Capgemini Invent in 2023. I work with IT leadership from the strategic definition of master plans through to the implementation of target operating models.',
     p2: 'My missions span <strong>cybersecurity strategy, risk and awareness</strong>, <strong>cloud and IT transformation</strong>, governance and change management, across banking, luxury, energy, infrastructure, defence and the public sector.',
     p3: 'I am also exploring how <strong>AI reshapes cyber defence</strong>, from anomaly detection to deceptive security, and build AI agents and data tools where they help teams work better.'
   },
@@ -265,7 +265,7 @@ export default {
     copyUnavailable: 'Copy unavailable'
   },
   footer: {
-    note: 'Client names are withheld; missions are described by sector.'
+    note: 'Client names are withheld, missions are described by sector.'
   },
   error: {
     notFound: 'Page not found',

@@ -21,10 +21,10 @@ export default {
     contact: 'Contact'
   },
   hero: {
-    eyebrow: 'CIO Advisory · Capgemini Invent · Business Technology',
+    eyebrow: 'CIO Advisory · Capgemini Invent',
     titleStart: 'Une transformation sécurisée, du cloud à l’ère ',
     titleAccent: 'post-quantique.',
-    role: 'Consultant, CIO Advisory',
+    role: 'Consultant en stratégie',
     lead: 'J’accompagne les DSI et les responsables technologiques dans la définition de leurs stratégies cybersécurité et cloud, puis dans leur traduction en feuilles de route que leurs équipes peuvent livrer.',
     explore: 'Découvrir les missions'
   },
@@ -39,7 +39,7 @@ export default {
   profile: {
     eyebrow: 'Profil',
     title: 'Formation d’ingénierie, métier de conseil.',
-    p1: 'Avec un parcours en <strong>ingénierie de la cybersécurité</strong> et en développement logiciel, j’ai rejoint l’équipe Business Technology de Capgemini Invent en 2023. J’accompagne les directions informatiques, de la définition stratégique des schémas directeurs jusqu’à la mise en œuvre des modèles opérationnels cibles.',
+    p1: 'Avec un parcours en <strong>ingénierie de la cybersécurité</strong> et en développement logiciel, j’ai rejoint Capgemini Invent en 2023. J’accompagne les directions informatiques, de la définition stratégique des schémas directeurs jusqu’à la mise en œuvre des modèles opérationnels cibles.',
     p2: 'Mes missions couvrent la <strong>stratégie, le risque et la sensibilisation en cybersécurité</strong>, la <strong>transformation cloud et IT</strong>, la gouvernance et la conduite du changement, dans la banque, le luxe, l’énergie, les infrastructures, la défense et le secteur public.',
     p3: 'J’explore également la façon dont l’<strong>IA transforme la cyberdéfense</strong>, de la détection d’anomalies à la sécurité par la déception, et je conçois des agents IA et des outils de données là où ils aident les équipes à mieux travailler.'
   },
